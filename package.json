@@ -8,7 +8,11 @@
 	},
 	"dependencies": {
 		"@hono/node-server": "^1.19.11",
-		"hono": "^4.12.7"
+		"@hono/trpc-server": "^0.4.2",
+		"@trpc/client": "^11.12.0",
+		"@trpc/server": "^11.12.0",
+		"hono": "^4.12.7",
+		"zod": "^4.3.6"
 	},
 	"devDependencies": {
 		"@types/node": "^20.11.17",
