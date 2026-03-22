@@ -1,22 +1,23 @@
 import { serve } from "@hono/node-server";
 import { trpcServer } from "@hono/trpc-server";
 import { Hono } from "hono";
-import { cors } from "hono/cors";
+// import { cors } from "hono/cors";
 
 import { createContext } from "@/lib/trpc/context.js";
 import { appRouter } from "@/lib/trpc/routers/app.js";
 import { analyticRouter } from "@/routes/analytic.js";
+import { productRouter } from "@/routes/product.js";
 import { textRouter } from "@/routes/text.js";
 import { trpc } from "@/trpc/proxy.js";
 
 const app = new Hono();
 
-app.use(
-	"*",
-	cors({
-		origin: "http://localhost:3000",
-	}),
-);
+// app.use(
+// 	"*",
+// 	cors({
+// 		origin: "http://localhost:3000",
+// 	}),
+// );
 
 app.use(
 	"/trpc/*",
@@ -36,6 +37,8 @@ app.get("/", async (c) => {
 });
 
 app.route("/analytic", analyticRouter);
+
+app.route("/product", productRouter);
 
 app.route("/text", textRouter);
 

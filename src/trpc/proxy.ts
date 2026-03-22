@@ -1,6 +1,6 @@
 import { createTRPCProxyClient, httpBatchLink } from "@trpc/client";
 
-import type { AppRouter } from "@/lib/trpc/routers/app-router.js";
+import type { AppRouter } from "@/lib/trpc/routers/app.js";
 
 export const trpc = createTRPCProxyClient<AppRouter>({
 	links: [
